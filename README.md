@@ -51,8 +51,9 @@ graph TD
     SplunkAPI -- Fetch Data --> SplunkIndex
 ```
 
-** Deployment & Configuration
-Step 1: Deploy the Splunk MCP Server
+## Deployment & Configuration
+
+### Step 1: Deploy the Splunk MCP Server
 Host the Splunk MCP server within your network. Ensure the server has outbound HTTPS access to your Splunk API endpoint and is securely accessible by the Azure SRE Agent network space.
 
 Provide the server with the following environment variables:
@@ -62,7 +63,8 @@ SPLUNK_HOST=https://your-splunk-instance:8089
 SPLUNK_TOKEN=<your_secure_api_token>
 ```
 
-*** Step 2: Register the Connector in Azure
+### Step 2: Register the Connector in Azure
+
 Navigate to the Azure Portal.
 
 Go to Builder > Connectors. 
@@ -73,7 +75,7 @@ Input the endpoint URL for your newly deployed Splunk MCP Server.
 
 Save the configuration. The status should transition from Initializing (Yellow) to Connected (Green checkmark).
 
-** Step 3: Configure the Custom Agent YAML
+### Step 3: Configure the Custom Agent YAML
 To grant your specialized custom agent access to the Splunk tools, you must update its YAML configuration.
 
 You can use the wildcard pattern to grant access to all exposed Splunk MCP tools, ensuring the agent can search, list alerts, and retrieve dashboards:
